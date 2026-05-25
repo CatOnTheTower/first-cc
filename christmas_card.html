@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圣诞贺卡</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.35) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,.3) 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 75%, rgba(255,255,255,.28) 0 2px, transparent 3px),
+        linear-gradient(135deg, #0f3d2e, #8b1e2d 58%, #1b3b6f);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      width: min(88vw, 760px);
+      min-height: 520px;
+      padding: 54px 44px 42px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .35);
+      box-shadow: 0 30px 90px rgba(0,0,0,.35), inset 0 0 60px rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .15);
+    }
+
+    .card::before {
+      width: 220px;
+      height: 220px;
+      top: -86px;
+      right: -70px;
+    }
+
+    .card::after {
+      width: 170px;
+      height: 170px;
+      left: -60px;
+      bottom: -50px;
+    }
+
+    .snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .85;
+      background-image:
+        radial-gradient(circle, white 0 2px, transparent 3px),
+        radial-gradient(circle, white 0 1.5px, transparent 2.5px),
+        radial-gradient(circle, white 0 1px, transparent 2px);
+      background-size: 110px 110px, 150px 150px, 210px 210px;
+      animation: fall 12s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        background-position: 0 550px, 0 620px, 0 700px;
+      }
+    }
+
+    .tree {
+      position: relative;
+      z-index: 1;
+      width: 210px;
+      margin: 0 auto 24px;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.28));
+    }
+
+    .star {
+      color: #ffd65a;
+      font-size: 52px;
+      line-height: 1;
+      text-shadow: 0 0 24px rgba(255, 214, 90, .8);
+    }
+
+    .layer {
+      width: 0;
+      height: 0;
+      margin: -2px auto 0;
+      border-left: var(--w) solid transparent;
+      border-right: var(--w) solid transparent;
+      border-bottom: var(--h) solid #1f8f55;
+    }
+
+    .layer:nth-of-type(3) {
+      border-bottom-color: #157543;
+    }
+
+    .trunk {
+      width: 36px;
+      height: 44px;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: #865027;
+    }
+
+    .title {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(42px, 8vw, 78px);
+      letter-spacing: .08em;
+      color: #fff8e8;
+      text-shadow: 0 5px 24px rgba(0,0,0,.35);
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 1;
+      margin: 14px auto 0;
+      max-width: 560px;
+      font-size: clamp(18px, 3vw, 25px);
+      line-height: 1.75;
+      color: #fff4d7;
+    }
+
+    .message {
+      position: relative;
+      z-index: 1;
+      margin: 28px auto 0;
+      padding: 20px 24px;
+      max-width: 560px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.16);
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 26px;
+      font-size: 16px;
+      color: rgba(255,255,255,.8);
+      letter-spacing: .12em;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="snow"></div>
+    <section class="tree" aria-label="圣诞树">
+      <div class="star">★</div>
+      <div class="layer" style="--w: 55px; --h: 72px;"></div>
+      <div class="layer" style="--w: 82px; --h: 92px;"></div>
+      <div class="layer" style="--w: 110px; --h: 112px;"></div>
+      <div class="trunk"></div>
+    </section>
+    <h1 class="title">圣诞快乐</h1>
+    <p class="subtitle">愿这个冬天有温暖相伴，愿新的一年有好运常在。</p>
+    <div class="message">
+      把最真挚的祝福送给你：<br />
+      平安、喜乐、健康、顺遂，日日都有闪闪发光的小确幸。
+    </div>
+    <div class="footer">MERRY CHRISTMAS · 2026</div>
+  </main>
+</body>
+</html>
